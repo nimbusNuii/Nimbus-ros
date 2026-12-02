@@ -45,3 +45,12 @@ Approved design implementation — December 2, 2026
 - Deficit color after stock count now uses the same saved expected quantity as the displayed difference. This changes styling only.
 - Existing 28 domain/operations/commerce tests and TypeScript passed.
 Limits: no physical device / Safari or printer hardware validation.
+
+Production simplification — December 2, 2026
+- Choose an output item; enter intended quantity in the item's unit, with one/two/three recipe presets and optional rounds entry. No duplicate recipe grid while the form is open.
+- Ingredient availability and shortage shown before saving. Actual yield defaults to intended amount, with an explicit toggle to record a different actual yield. Submit describes the stock quantity being added.
+- Production history for today, current ready-to-sell stock, and a distinct purchase-ready-goods path. Recipe creation and all existing roles preserved.
+- Local UI test: 30 intended pork skewers => 1.5 recipe rounds, actual 28, cost 105 THB, zero new cash expense. Double click created exactly one event (production count 4 => 5). 60 intended showed 20 raw skewers short and disabled save.
+- Half-round rice entry => 10 packs, 0.5 kg required, 20 THB cost. Recipe change resets the quantity and actual-yield toggle. 320/390/820/1440 px inspected, no horizontal document overflow.
+- Projection tests compare against the real domain engine for fractional rounds, costs, stock movements and different actual yields; invalid and shortage paths checked. TypeScript and 31 tests pass. Impeccable changed-file detector: no findings.
+- No production/live transactions created; no backend formula, database schema, permissions, or dependency changed. Physical-device and Safari checks remain unavailable.

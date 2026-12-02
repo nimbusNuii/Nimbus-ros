@@ -1,0 +1,40 @@
+'use client';
+import {useState} from 'react';
+import {Check,AlertCircle,Plus,Search,Package} from 'lucide-react';
+import {productionPlan,roundsForOutput} from '../lib/production-plan.mjs';
+type Item={id:string;name:string;unit:string;stock:number;cost:number};
+type Recipe={id:string;name:string;output:string;outputQty:number;parts:{item:string;qty:number}[]};
+type ProductionEvent={id:string;at:string;type:string;note:string};
+const qty=(n:number)=>new Intl.NumberFormat('th-TH',{maximumFractionDigits:3}).format(n/1000);
+const money=(n:number)=>new Intl.NumberFormat('th-TH',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n/100);
+
+export function ProductionEntry({recipe,recipes,items,rounds,actual,onChange,onRecipe}:{recipe:Recipe;recipes:Recipe[];items:Item[];rounds:string;actual:string;onChange:(rounds:string,actual:string)=>void;onRecipe:(id:string)=>void}){
+ const [mode,M]=useState<'quantity'|'rounds'>('quantity'),[target,T]=useState(String(Number(rounds||1)*recipe.outputQty/1000)),[different,D]=useState(false);
+ const output=items.find(i=>i.id===recipe.output),unit=output?.unit||'หน่วย',plan=productionPlan(recipe,items,rounds,actual);
+ const setRounds=(v:string)=>{const next=Number(v||0)*recipe.outputQty/1000;T(v===''?'':String(Number(next.toFixed(6))));onChange(v,different?actual:v===''?'':String(Number(next.toFixed(3))))};
+ const setTarget=(v:string)=>{T(v);const r=roundsForOutput(v,recipe.outputQty);onChange(v===''?'':String(r),different?actual:v)};
+ return <div className="production-entry">
+  <label className="production-recipe-label">กำลังทำอะไร<select aria-label="สูตรผลิต" value={recipe.id} onChange={e=>onRecipe(e.target.value)}>{recipes.map(r=><option key={r.id} value={r.id}>{items.find(i=>i.id===r.output)?.name||r.name} · {r.name}</option>)}</select></label>
+  <p className="production-recipe-hint">สูตรนี้ทำได้ {qty(recipe.outputQty)} {unit} ต่อรอบ · พร้อมขายอยู่ {qty(output?.stock||0)} {unit}</p>
+  <section className="production-step"><div className="production-step-heading"><h3>จะทำเพิ่มเท่าไร</h3><button type="button" className="text-button" onClick={()=>M(mode==='quantity'?'rounds':'quantity')}>{mode==='quantity'?'กรอกเป็นรอบสูตร':'กรอกเป็น'+unit}</button></div>
+   <label>{mode==='quantity'?`จำนวนที่ตั้งใจทำ (${unit})`:'จำนวนรอบสูตร'}<div className="production-quantity"><input aria-label={mode==='quantity'?`จำนวนที่ตั้งใจทำ (${unit})`:'จำนวนรอบสูตร'} required type="number" inputMode="decimal" min={mode==='quantity'?Math.max(.001,recipe.outputQty/1000000):.001} step={mode==='quantity'?'any':'.001'} max="100000000" value={mode==='quantity'?target:rounds} onChange={e=>mode==='quantity'?setTarget(e.target.value):setRounds(e.target.value)}/><span>{mode==='quantity'?unit:'รอบ'}</span></div></label>
+   <div className="production-presets" aria-label="เลือกจำนวนผลิตเร็ว">{[1,2,3].map(n=><button key={n} type="button" aria-pressed={Number(rounds)===n} onClick={()=>setRounds(String(n))}>{qty(recipe.outputQty*n)} {unit}<small>{n} รอบสูตร</small></button>)}</div>
+   <p className="help production-equivalent">{plan.validRounds?`ใช้สูตร ${new Intl.NumberFormat('th-TH',{maximumFractionDigits:6}).format(Number(rounds))} รอบ · ตามสูตรได้ประมาณ ${qty(plan.expected)} ${unit}`:'ใส่จำนวนที่มากกว่า 0 เพื่อคำนวณวัตถุดิบ'}</p>
+  </section>
+  <section className="production-step"><h3>เช็กวัตถุดิบก่อนทำ</h3><div className="production-materials">{plan.parts.map((p:{item:string;name:string;unit:string;stock:number;needed:number;missing:boolean})=><div className="production-material" key={p.item}><div><b>{p.name}</b><small>มี {qty(p.stock)} {p.unit}</small></div><div className={p.missing?'amount-negative':''}><span>ใช้ {qty(p.needed)} {p.unit}</span><small>{p.missing?`ขาด ${qty(Math.max(0,p.needed-p.stock))} ${p.unit}`:`เหลือหลังทำ ${qty(p.stock-p.needed)} ${p.unit}`}</small></div></div>)}</div>{plan.short&&<p className="production-warning" role="alert"><AlertCircle size={18}/>วัตถุดิบไม่พอ ลดจำนวนที่จะทำ หรือปิดฟอร์มแล้วซื้อเข้าก่อน</p>}</section>
+  <section className="production-step"><h3>ทำได้จริงตามที่ตั้งใจไหม</h3><label className="check-label"><input type="checkbox" checked={different} onChange={e=>{D(e.target.checked);if(!e.target.checked)onChange(rounds,target);else onChange(rounds,actual)}}/>ได้จริงไม่เท่ากับที่ตั้งใจ</label>{different?<>{<label>จำนวนที่ทำได้จริง ({unit})<input aria-label={`จำนวนที่ทำได้จริง (${unit})`} type="number" inputMode="decimal" min="0.001" step="0.001" max="100000000" required value={actual} onChange={e=>onChange(rounds,e.target.value)}/></label>}<p className="help">วัตถุดิบยังใช้ตามจำนวนที่ตั้งใจทำ ระบบเพิ่มสต็อกตามที่ทำได้จริง</p></>:<p className="production-matches"><Check size={18}/>ได้จริง {qty(plan.output||0)} {unit} ตามที่ตั้งใจ</p>}</section>
+  <div className="production-confirm" aria-live="polite"><div><span>เพิ่มของพร้อมขาย</span><strong>{plan.valid?qty(plan.output):'—'} {unit}</strong></div><div><span>ต้นทุนผลิตรวม</span><strong>{plan.validRounds?'฿'+money(plan.cost):'—'}</strong></div><p>ยืนยันหลังทำเสร็จ · หักวัตถุดิบและเพิ่มสต็อกครั้งเดียว ไม่มีเงินจ่ายซ้ำ</p></div>
+ </div>
+}
+
+export function ProductionHome({recipes,items,events,canProduce,canRecipe,busy,onProduce,onAddRecipe,onBuy}:{recipes:Recipe[];items:Item[];events:ProductionEvent[];canProduce:boolean;canRecipe:boolean;busy:boolean;onProduce:(id:string)=>void;onAddRecipe:()=>void;onBuy:()=>void}){
+ const [search,S]=useState('');const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date());
+ const recent=events.filter(e=>e.type==='produce'&&new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok'}).format(new Date(e.at))===today);
+ const filtered=recipes.filter(r=>(r.name+' '+items.find(i=>i.id===r.output)?.name).includes(search));
+ return <div className="production-home"><p className="production-intro">เลือกของที่จะทำ ใส่จำนวน แล้วบันทึกเมื่อทำเสร็จ</p>
+  {recipes.length>4&&<label className="search standalone"><Search size={18}/><input aria-label="ค้นหาสูตรผลิต" placeholder="ค้นหาของที่จะทำหรือชื่อสูตร" value={search} onChange={e=>S(e.target.value)}/></label>}
+  {!recipes.length?<section className="production-empty"><Package size={28}/><h2>เริ่มจากเพิ่มสูตรของร้าน</h2><p>บอกว่าสูตรหนึ่งรอบใช้อะไร และได้ของพร้อมขายกี่หน่วย ครั้งต่อไปแค่เลือกจำนวนที่ทำ</p>{canRecipe&&<button className="primary" onClick={onAddRecipe}><Plus size={18}/>เพิ่มสูตรแรก</button>}</section>:<section className="production-choices" aria-label="เลือกของที่จะทำ">{filtered.map(r=>{const output=items.find(i=>i.id===r.output),plan=productionPlan(r,items,1,r.outputQty/1000);return <article className="production-choice" key={r.id}><div className="production-choice-main"><h2>{output?.name||r.name}</h2><p>{r.name} · สูตรละ {qty(r.outputQty)} {output?.unit}</p><p className="production-stock">พร้อมขาย <b>{qty(output?.stock||0)} {output?.unit}</b></p><span className={plan.short?'production-availability amount-negative':'production-availability'}>{plan.short?'วัตถุดิบไม่พอสำหรับ 1 รอบสูตร':'วัตถุดิบพอสำหรับ 1 รอบสูตร'}</span></div><div className="production-choice-action"><small>ต้นทุนต่อรอบประมาณ</small><b>฿{money(plan.cost)}</b><button className="primary" disabled={!canProduce||busy} onClick={()=>onProduce(r.id)}>ทำ{output?.name||'รายการนี้'}เพิ่ม</button></div></article>})}{!filtered.length&&<div className="inline-empty">ไม่พบสูตรนี้<button className="text-button" onClick={()=>S('')}>ล้างคำค้น</button></div>}</section>}
+  {canProduce&&<div className="production-buy"><div><h3>ซื้อของพร้อมขายมาเพิ่ม?</h3><p>เช่น ซื้อข้าวเหนียวที่นึ่งแล้ว ให้ลงซื้อเข้า สต็อกจะรวมกับที่ทำเอง</p></div><button className="secondary" disabled={busy} onClick={onBuy}>ซื้อของเข้า</button></div>}
+  <details className="production-recent"><summary>ผลิตไปแล้ววันนี้ · {recent.length} รายการ</summary>{recent.length?<ul>{recent.map(e=><li key={e.id}><time dateTime={e.at}>{new Intl.DateTimeFormat('th-TH',{timeStyle:'short',timeZone:'Asia/Bangkok'}).format(new Date(e.at))}</time><span>{e.note}</span></li>)}</ul>:<p>ยังไม่ได้บันทึกผลิตวันนี้ เลือกของที่จะทำด้านบนเพื่อเริ่มได้เลย</p>}</details>
+ </div>
+}
