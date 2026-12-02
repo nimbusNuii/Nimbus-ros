@@ -63,3 +63,9 @@ Palette and button/layout polish — December 3, 2026
 - Empty checkout, production shortage/selected-preset states and checkout draft inspected at 320/390/820/1440 px. No horizontal overflow at narrow widths. No transactions saved in either test or live data during this color pass.
 - Retained latest production behavior and accounting formulas. Detector flagged the inherited receipt top accent; replaced it with a uniform border.
 - Browser viewport QA only; physical devices/Safari not tested.
+
+Nimbus-ros color alignment — December 3, 2026
+- Compared against origin/main src/app/globals.css. Brand red #d42b2b, darker hover #b91c1c, milky page #fafaf9, warm neutral #f3f2f0 and brown-black #1a1614.
+- Brand selection and primary buttons use red; success/profit remain green, shortages/negative amounts dark red with explicit labels, attention amber, disabled actions warm gray. Warmed overlays, selection and scrollbars.
+- No JS/TS behavior, data, accounting or permission changes. Mobile production form still has full-width 52 px save action above 48 px back action; 390 px layout verified without horizontal overflow.
+- Desktop dashboard and mobile production form inspected using local test data. No entries saved. Build verified before publication.

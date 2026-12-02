@@ -35,3 +35,6 @@ The owner approved the frontend-design-single-file.md preview. app/ledger.css ad
 
 Original palette and control polish — December 3, 2026
 Owner requested the first Krua Klong color direction while keeping the latest workflows: #f5f7fa neutral page, white surfaces, #16725c primary green, #e9f4ef selected states, red deficits. No new layout concept or workflow introduced. Primary actions stay filled green; secondary actions white with a legible border; disabled controls neutral gray.
+
+Nimbus-ros original palette — December 3, 2026
+Owner clarified the reference means Nimbus-ros main, rather than early Krua Klong. Main globals.css uses brand #d42b2b, hover #b91c1c, background #fafaf9, surface #ffffff, secondary surface #f3f2f0 and text #1a1614. Adopted these while preserving all latest layouts, button sizes and behavior. Success/profit use dark green, shortages/deficits dark red with labels, attention amber, disabled controls warm gray.
