@@ -29,3 +29,6 @@ Passes:
 Money semantics: expenses show a minus sign and red; computed profits/cash results turn red
 only below zero. Positive receipts and positive profits use green. Zero stays neutral.
 This is presentation only. No inventory, transaction amounts or calculation rules were changed.
+
+Approved ledger direction — December 2, 2026
+The owner approved the frontend-design-single-file.md preview. app/ledger.css adapts that direction to the real components: tinted green paper, flat metric columns, rules rather than repeated cards, compact shop context in the header, restrained receipt styling. Existing navigation groups, user roles, receipts, kitchen and customer workflows remain. Purchase and production use the existing transaction form inline, with draft navigation confirmation and disabled shop switching until it closes. No mock calculations or demo-only rendering code from the preview was imported into the app.

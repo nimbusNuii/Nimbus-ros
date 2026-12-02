@@ -35,3 +35,13 @@ Verification (local test store only):
 - 28 existing domain/operations/commerce tests pass; TypeScript passes; Impeccable changed-file detector reports no findings.
 - No production transactions created; no backend, schema, permissions, dependency or accounting formula changed.
 Limits: viewport emulation in desktop Chromium, no physical phone or Safari validation. Printer hardware is outside this UI task.
+
+Approved design implementation — December 2, 2026
+- Real app adapted to the approved ledger preview. No production data changes, schema, dependencies or domain formulas changed.
+- Local test shop: one 12-bottle pack purchase at 48 THB, one rice production with actual 18, one 38 THB set sale and one count from 17 to 16. Double clicks created exactly one record each, confirmed by API event counts.
+- Unsaved production draft retained after cancelled navigation; stock shortage rejected by server and all input remained.
+- 320, 390, 820 and 1440 px layouts checked. Mobile document has no horizontal overflow. Tablet count table stays within viewport.
+- Historical closing record, customer empty state, receipts with new bill, kitchen ticket list verified. No browser errors.
+- Deficit color after stock count now uses the same saved expected quantity as the displayed difference. This changes styling only.
+- Existing 28 domain/operations/commerce tests and TypeScript passed.
+Limits: no physical device / Safari or printer hardware validation.

@@ -6,7 +6,7 @@
 
 - `main`: ระบบเดิม Next.js / PostgreSQL / Prisma
 - `v2`: ครัวคล่องรุ่นใหม่ ใช้ React / TypeScript / vinext, Cloudflare D1 / Drizzle และ R2
-- นำเข้าจาก source commit `e4b65f9cd5499b6355a52b8ffbe96e45a50ef20d` หลังปรับ UI/UX ด้วย Impeccable และ Unslop
+- นำเข้าจาก source commit `8b170972c065ca840ef0c1e2d81a21759a02ef5b` หลังปรับ UI/UX และนำแนวสมุดประจำร้านที่เจ้าของอนุมัติมาใช้จริง
 - เว็บปัจจุบัน: https://krua-ledger-siras.sunset-robin-3138.chatgpt.site/
 
 Branch นี้เก็บโค้ดและ migration เท่านั้น ไม่รวมข้อมูลร้านจริง บิลแนบ ฐานข้อมูล local, secrets หรือ node_modules การเปลี่ยนมาใช้ v2 ไม่ได้ย้ายข้อมูล PostgreSQL ของระบบเดิมให้อัตโนมัติ
