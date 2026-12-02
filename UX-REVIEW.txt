@@ -54,3 +54,12 @@ Production simplification — December 2, 2026
 - Half-round rice entry => 10 packs, 0.5 kg required, 20 THB cost. Recipe change resets the quantity and actual-yield toggle. 320/390/820/1440 px inspected, no horizontal document overflow.
 - Projection tests compare against the real domain engine for fractional rounds, costs, stock movements and different actual yields; invalid and shortage paths checked. TypeScript and 31 tests pass. Impeccable changed-file detector: no findings.
 - No production/live transactions created; no backend formula, database schema, permissions, or dependency changed. Physical-device and Safari checks remain unavailable.
+
+Palette and button/layout polish — December 3, 2026
+- CSS-only implementation: restored white/neutral gray page surfaces with original primary green. Active, hover, focus, disabled, secondary and deficit states remain distinct.
+- Mobile production save action measured before: 163x70 px with wrapped text beside 138x48 back button. After: full-width 309x52 save above 309x48 back at 390 px viewport; 239x52 save at 320 px. Desktop/tablet retain right-aligned actions.
+- Desktop production-page visible button scan found no targets below 44x44 px. Avatar and demo status button now explicitly meet 44 px minimum. Quantity controls remain >=44 px; checkout and normal actions >=48 px.
+- Primary text contrast 5.84:1; secondary text on white 11.95:1; muted text on page 5.46:1; control borders on white 3.54:1; negative text 6.52:1. Disabled save observed with neutral gray fill/text, and focused navigation has a visible outline.
+- Empty checkout, production shortage/selected-preset states and checkout draft inspected at 320/390/820/1440 px. No horizontal overflow at narrow widths. No transactions saved in either test or live data during this color pass.
+- Retained latest production behavior and accounting formulas. Detector flagged the inherited receipt top accent; replaced it with a uniform border.
+- Browser viewport QA only; physical devices/Safari not tested.

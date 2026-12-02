@@ -32,3 +32,6 @@ This is presentation only. No inventory, transaction amounts or calculation rule
 
 Approved ledger direction — December 2, 2026
 The owner approved the frontend-design-single-file.md preview. app/ledger.css adapts that direction to the real components: tinted green paper, flat metric columns, rules rather than repeated cards, compact shop context in the header, restrained receipt styling. Existing navigation groups, user roles, receipts, kitchen and customer workflows remain. Purchase and production use the existing transaction form inline, with draft navigation confirmation and disabled shop switching until it closes. No mock calculations or demo-only rendering code from the preview was imported into the app.
+
+Original palette and control polish — December 3, 2026
+Owner requested the first Krua Klong color direction while keeping the latest workflows: #f5f7fa neutral page, white surfaces, #16725c primary green, #e9f4ef selected states, red deficits. No new layout concept or workflow introduced. Primary actions stay filled green; secondary actions white with a legible border; disabled controls neutral gray.
