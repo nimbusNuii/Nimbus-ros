@@ -1,0 +1,55 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796053391489,
+      "tag": "0000_simple_nextwave",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796143125787,
+      "tag": "0001_green_wallflower",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796145207394,
+      "tag": "0002_fast_moon_knight",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1796145732696,
+      "tag": "0003_smiling_jack_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1796154046559,
+      "tag": "0004_volatile_mystique",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1796154369662,
+      "tag": "0005_nervous_sunspot",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1796155087034,
+      "tag": "0006_luxuriant_rocket_racer",
+      "breakpoints": true
+    }
+  ]
+}

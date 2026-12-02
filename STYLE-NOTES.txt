@@ -1,0 +1,31 @@
+Style pass 0.3 — Krua Klong / ครัวคล่อง
+
+Guidance: Unslop by Damir Sokolovsky (@heydamir), https://github.com/heydamir/unslop
+Unslop is licensed CC BY 4.0. This pass adapts its principles to the existing Thai restaurant app.
+
+Audit: muted labels were too faint, sidebar rows too loose, arbitrary gaps and padding,
+icons had several sizes and category colors, negative balances and expense entries had no consistent red,
+and the broad green profit surface could compete with ledger content.
+
+Direction:
+Product: everyday sales, production, stock and expenses for a pork-skewer shop.
+Character: clear, practical, exact.
+World: a shop ledger with calm paper surfaces and readable ink.
+Moments: the sales figures and the signed money column; content carries the color.
+Signature: right-aligned tabular amounts, green receipts and red outflows/negative results.
+Polish mode retains existing green identity, Thai typeface, sections, order and business behavior.
+
+Passes:
+1 Spacing: 4px rhythm, compact sidebar, consistent controls and working rows.
+2 Color: neutral surfaces, three text roles, green action accent and a dark accessible red.
+3 Icons: existing Lucide, 18px and 1.5 stroke; brand mark is flat.
+4 Copy: overview explicitly names sales and ready-to-sell stock; concise search labels.
+5 Type: Noto Sans Thai retained, 400-600 weights, readable captions, tabular money.
+6 Layout: preserve existing app proportions and section order across desktop and mobile.
+7 Details: visible focus rings, quiet tags, consistent radii and row hover.
+8 Visuals: actual ledger is the visual; no generated illustrations or invented data.
+9 Motion: brief color/border feedback with reduced-motion support; no decorative animation.
+
+Money semantics: expenses show a minus sign and red; computed profits/cash results turn red
+only below zero. Positive receipts and positive profits use green. Zero stays neutral.
+This is presentation only. No inventory, transaction amounts or calculation rules were changed.

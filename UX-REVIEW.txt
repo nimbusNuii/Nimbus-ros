@@ -1,0 +1,37 @@
+ครัวคล่อง — UX review / Operate mode
+Primary guidance: Impeccable. Visual polish: Unslop by Damir Sokolovsky (@heydamir), CC BY 4.0, https://github.com/heydamir/unslop
+
+Direction:
+Product: everyday selling, purchasing, production and closing for a small Thai food shop.
+Character: practical, friendly, exact.
+World: a working shop ledger in clear ink on calm neutral paper, existing green identity.
+Moments: the current shop and the period-labelled money figures, never decoration.
+Signature: aligned quantities with their units; signed tabular amounts with semantic green/red.
+
+Observed before editing in source and loopback browser:
+- At390x844 metrics began around669px; store selector, guide and demo message stacked above tasks.
+- Sales was fourth in its group; the full mobile menu pushed the working page down.
+- Mobile cart followed every menu tile, without a quick path to review the bill.
+- Purchase selection left a default0price; quantity/price labels did not make pack units prominent.
+- Production2rounds retained an actual output of20from1round, with no projected ingredient list.
+- Stock count used a437px table inside301px; inputs were14px and units were far from the count.
+- Daily close required typing before showing expected figures and still offered saving an already-closed day.
+- Failed initial load remained styled as loading; raw connection errors had no recovery guidance.
+- React state disabled saving, but there was no synchronous in-flight guard at all mutation entry points.
+- Modal keyboard focus/Escape and background interaction needed a consistent protected focus layer.
+
+Scope: presentation, navigation and client interaction only; no domain, API authorization, DB schema or real transaction changes.
+
+Verification (local test store only):
+- Responsive layouts at 320, 390, 820 and 1440 px; fixed bottom navigation is 68 px, no document horizontal overflow at mobile widths.
+- Mobile KPI starts around y=308 instead of y=669 at 390 px.
+- Purchase 2 packs x 12 bottles at 48 THB: one receipt, 24 bottles, 96 THB expense after double click.
+- Production 2 rounds suggests 40; manually entered 38 survives round edits; double click creates one production.
+- Set + water sale: one 48 THB bill, existing historical COGS 24.60 THB, stock deducted once.
+- Count zero includes the item, blanks exclude others; one count record.
+- Close 500 THB opening / 452 actual after 48 income and 96 expenses: zero difference, repeated close disabled.
+- Local response-loss proxy commits a 10 THB water sale then drops response. UI keeps draft, retry produces one bill, not two.
+- Refresh failure preserves current data and exposes retry; tutorial, empty search, stock-shortage tiles, modal Shift+Tab loop and Escape verified.
+- 28 existing domain/operations/commerce tests pass; TypeScript passes; Impeccable changed-file detector reports no findings.
+- No production transactions created; no backend, schema, permissions, dependency or accounting formula changed.
+Limits: viewport emulation in desktop Chromium, no physical phone or Safari validation. Printer hardware is outside this UI task.

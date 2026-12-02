@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `shop_member_email` ON `shop_members` (`owner`,`shop`,`email`);

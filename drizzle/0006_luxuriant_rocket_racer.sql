@@ -1,0 +1,1 @@
+CREATE INDEX `orders_shop_created` ON `sales_orders` (`shop`,`created_at`);

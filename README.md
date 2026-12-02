@@ -1,219 +1,78 @@
-# POS App (Next.js + PostgreSQL)
+# ครัวคล่อง · Nimbus ROS v2
 
-ระบบ POS ตัวอย่างที่มี:
-- หน้าร้าน (POS)
-- หน้าคนในครัว (Kitchen Board)
-- หน้าสรุป (ยอดขาย + ต้นทุน + กำไร)
-- หน้าใบเสร็จย้อนหลัง (ค้นหา/พิมพ์ซ้ำ)
-- หน้า POS แสดงใบเสร็จย้อนหลังล่าสุด 10 ใบในหน้าเดียว
-- หน้าจัดการ (ข้อมูลร้าน, สินค้า, ค่าใช้จ่าย)
-- RBAC + Login (Cashier/Kitchen/Manager/Admin)
-- ตัดสต็อกอัตโนมัติเมื่อขาย + ปรับสต็อก + inventory log
-- Template ใบเสร็จแก้ไขได้ + หน้าใบเสร็จพิมพ์ได้
-- ธีมระบบทั้งแอปสลับได้จาก Navbar (`Brand Theme`, `Sandstone`, `Ocean Ink`, `Matcha Paper`, `Sunset Ledger`, `Graphite Night`)
-- API สำหรับดาวน์โหลดคำสั่ง ESC/POS + คิวพิมพ์ (Print Queue)
-- จัดการผู้ใช้งานและสิทธิ์จากหน้าแอดมิน
-- แจ้งเตือนสินค้าสต็อกต่ำในหน้าจัดการ
-- หน้า Inventory Log สำหรับตรวจสอบประวัติสต็อกย้อนหลัง
-- หน้า Audit Log สำหรับดูประวัติการแก้ไข/การใช้งานย้อนหลัง
-- หน้าสรุปมีกราฟกำไรรายวันและรายสัปดาห์
-- รองรับคิวพิมพ์หลาย channel (`CASHIER_RECEIPT`, `KITCHEN_TICKET`)
-- รองรับ export CSV สำหรับ Inventory Log และ Audit Log
-- Printer agent มี auto-retry เมื่อพิมพ์ไม่สำเร็จ
+ระบบหลังร้านสำหรับร้านอาหารขนาดเล็ก รองรับสินค้ารับมาขายไป ผลิตเอง และจัดชุดขาย หลายร้านแยกข้อมูลและสิทธิ์ผู้ใช้งาน
 
-## Tech Stack
-- Next.js (App Router + TypeScript)
-- Tailwind CSS (utility styling)
-- Prisma ORM
-- PostgreSQL
+## เวอร์ชันใน repository
 
-## 1) Setup
+- `main`: ระบบเดิม Next.js / PostgreSQL / Prisma
+- `v2`: ครัวคล่องรุ่นใหม่ ใช้ React / TypeScript / vinext, Cloudflare D1 / Drizzle และ R2
+- นำเข้าจาก source commit `e4b65f9cd5499b6355a52b8ffbe96e45a50ef20d` หลังปรับ UI/UX ด้วย Impeccable และ Unslop
+- เว็บปัจจุบัน: https://krua-ledger-siras.sunset-robin-3138.chatgpt.site/
+
+Branch นี้เก็บโค้ดและ migration เท่านั้น ไม่รวมข้อมูลร้านจริง บิลแนบ ฐานข้อมูล local, secrets หรือ node_modules การเปลี่ยนมาใช้ v2 ไม่ได้ย้ายข้อมูล PostgreSQL ของระบบเดิมให้อัตโนมัติ
+
+## ความสามารถ
+
+- ขายแยก / จัดชุด ตัดส่วนประกอบและเก็บต้นทุน ณ เวลาขาย
+- ซื้อเข้าเป็นแพ็กและหน่วยย่อย แนบบิล และถัวเฉลี่ยต้นทุน
+- สูตรผลิต จำนวนรอบ และผลผลิตที่ได้จริง รวมของที่ซื้อเพิ่มเข้าสต็อกเดียวกัน
+- ตรวจนับ ของเสีย รายจ่าย ต้นทุนแฝง และปิดยอดเงินสด / โอน
+- รายงานตามวันหรือช่วงวันที่ ภาพรวมหลายร้าน และประวัติรายการ
+- ใบเสร็จ 58/80 มม. บอร์ดครัว คิวพิมพ์ และทะเบียนลูกค้า
+- สิทธิ์พนักงานรายร้าน สำรองและกู้คืนข้อมูล
+- UI รองรับมือถือ แท็บเล็ต และคอมพิวเตอร์ พร้อมคู่มือในแอป
+
+## เริ่มพัฒนาบนเครื่อง
+
+ต้องมี Node.js >= 22.13.0 และ npm
+
 ```bash
-cp .env.example .env
-# แก้ค่า Neon ใน DATABASE_URL/DIRECT_URL (ใช้ตอน deploy)
-# แก้ LOCAL_DATABASE_URL เป็น local postgres (ใช้ตอนรัน local)
-# แก้ POS_SESSION_SECRET
-npm install
-npm run prisma:generate
-npm run prisma:migrate -- --name init
-npm run prisma:seed
+git clone --branch v2 https://github.com/nimbusNuii/Nimbus-ros.git
+cd Nimbus-ros
+npm ci
+npm run build
+```
+
+สำหรับฐานข้อมูล local ใหม่ ให้นำเข้า SQL **ครั้งเดียวตามลำดับ** จากโฟลเดอร์โปรเจกต์ (ไม่ใช่ฐานข้อมูล remote):
+
+```bash
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_simple_nextwave.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0001_green_wallflower.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0002_fast_moon_knight.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0003_smiling_jack_power.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0004_volatile_mystique.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0005_nervous_sunspot.sql
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0006_luxuriant_rocket_racer.sql
+```
+
+จากนั้นเปิด dev server:
+
+```bash
 npm run dev
 ```
 
-หมายเหตุ:
-- ตอนรัน local ตัวแอปจะใช้ `LOCAL_DATABASE_URL` อัตโนมัติ (ถ้ามีค่า)
-- ตอน deploy บน Vercel ให้ตั้ง `DATABASE_URL` และ `DIRECT_URL` เป็น Neon ใน Project Environment Variables
+เปิด http://127.0.0.1:5173/signin-with-chatgpt?return_to=/ เพื่อเข้าระบบจำลองบนเครื่อง แล้วเริ่มร้านว่างหรือเลือกข้อมูลตัวอย่างในแอป ห้ามนำ migration ชุดเดิมไปรันซ้ำกับฐานข้อมูลที่เตรียมไว้แล้ว
 
-## Deploy (Production)
-ใช้คำสั่งนี้เพื่อ deploy แบบปลอดภัย:
+## ตรวจสอบโค้ด
 
 ```bash
-npm run deploy:prod
+node --test lib/domain.test.mjs lib/operations.test.mjs lib/commerce.test.mjs
+npx tsc --noEmit
+npm run build
 ```
 
-สิ่งที่สคริปต์ทำอัตโนมัติ:
-- ดึง env ของ Vercel production มาเช็คก่อน deploy
-- ตรวจว่า `DATABASE_URL`/`DIRECT_URL` ไม่ชี้ local และเป็น Neon (`.neon.tech`)
-- ตรวจว่า `DIRECT_URL` ไม่ใช่ pooler URL
-- Deploy ขึ้น Vercel production
-- สร้าง git tag เวอร์ชันหลัง deploy สำเร็จ (ถ้า `v<version>` มีอยู่แล้ว จะเป็น `v<version>-deploy-<timestamp>`)
+## การนำขึ้นระบบจริง
 
-เปิดที่:
-- `http://localhost:3000/auth/login`
-- Login ตัวอย่าง:
-  - `cashier / 1111`
-  - `kitchen / 2222`
-  - `manager / 3333`
-  - `admin / 9999`
+รุ่นปัจจุบันผูกการยืนยันตัวตนกับ ChatGPT Sites และใช้ D1 / R2 ของ Sites ไฟล์ `.openai/hosting.json` อ้างอิง Site เดิม ไม่ใช่ token และไม่ได้ให้สิทธิ์เข้าถึง Site จากการ clone repository
 
-## 2) โครงข้อมูลสำคัญ
-- `AppUser`: ผู้ใช้ระบบ + role + PIN hash
-- `Product`: สินค้า/เมนู พร้อม `price`, `cost`, `stockQty`
-- `Order`, `OrderItem`: ข้อมูลขายและรายการต่อบิล
-- `InventoryLog`: ประวัติการตัด/เติม/ปรับสต็อก
-- `Expense`: ค่าใช้จ่ายแยกประเภท
-  - `INGREDIENT` (ค่าของ)
-  - `STAFF` (ค่าพนักงาน)
-  - `ELECTRICITY` (ค่าไฟ)
-  - `OTHER`
-- `ReceiptTemplate`: เทมเพลตใบเสร็จ
-- `StoreSetting`: ข้อมูลร้าน/ภาษี/สกุลเงิน + Brand Theme + สีแบรนด์ + โลโก้ใบเสร็จ
-- `PrintJob`: คิวงานพิมพ์สำหรับ printer bridge
-- `AuditLog`: เก็บกิจกรรมสำคัญของผู้ใช้และระบบ
+การ push ขึ้น GitHub อย่างเดียวไม่อัปเดตเว็บที่เผยแพร่ การนำไปโฮสต์เองต้องตั้งฐานข้อมูล พื้นที่เก็บบิล และระบบยืนยันตัวตนที่เชื่อถือได้ก่อน ห้ามเปิดให้ client กำหนด authentication headers เองในระบบจริง รายละเอียด platform อยู่ใน [STARTER-REFERENCE.md](STARTER-REFERENCE.md)
 
-## 3) RBAC
-- `CASHIER`: ใช้หน้าร้าน + ออกใบเสร็จ + สร้าง print job
-- `KITCHEN`: ใช้หน้าครัว
-- `MANAGER`: ดู summary + จัดการสินค้า/ค่าใช้จ่าย/template/print queue
-- `ADMIN`: สิทธิ์เหมือน manager ทั้งหมด
-- หน้า `manage/users`: manager ดูข้อมูลได้, admin สร้าง/แก้ role/เปลี่ยน PIN/เปิดปิดผู้ใช้ได้
+## เอกสารเพิ่มเติม
 
-## 4) สูตรสรุปในหน้า Summary
-- `ยอดขาย` = ผลรวมบิลที่ชำระแล้ว
-- `ต้นทุนจากเมนู` = Σ (`unitCost x qty`)
-- `ค่าใช้จ่ายรวม` = ต้นทุนจากเมนู + ค่าของ + ค่าพนักงาน + ค่าไฟ + อื่นๆ
-- `กำไรสุทธิ` = ยอดขาย - ค่าใช้จ่ายรวม
-- หน้า Summary มีกราฟ:
-  - กำไรรายวัน (สูงสุดย้อนหลัง 62 วันตามช่วงที่เลือก)
-  - กำไรรายสัปดาห์ (รวมจาก daily buckets)
+- [คู่มือการใช้งาน](คู่มือเริ่มต้น.txt)
+- [งานประจำวันและหลายร้าน](OPERATIONS-GUIDE.txt)
+- [ฐานข้อมูล ใบเสร็จ และบอร์ดครัว](RELATIONAL-AND-POS.txt)
+- [ผลตรวจและการปรับ UI/UX](UX-REVIEW.txt)
+- [แนวทางภาพ](STYLE-NOTES.txt)
 
-## 5) สต็อก
-- เมื่อ `POST /api/orders` สำเร็จ ระบบจะตัดสต็อกสินค้าอัตโนมัติ
-- ถ้าสต็อกไม่พอ ระบบจะตอบ `409` และบอกสินค้าที่ไม่พอ
-- หน้า `manage/products` มีฟังก์ชันปรับสต็อก (+/-)
-- หน้า `manage` มีบล็อกแจ้งเตือนสินค้าสต็อกต่ำ (threshold ค่าเริ่มต้น 10)
-
-## 6) Template ใบเสร็จ
-หน้า `manage/receipt-template` ปรับได้:
-- ข้อความหัว/ท้าย
-- กระดาษ 58mm / 80mm
-- แสดงข้อมูลร้าน/เลขภาษี
-- แสดงต้นทุนประมาณการ
-- ใส่ custom CSS
-- เลือก Theme Presets พร้อมดูตัวอย่างก่อน apply (`Classic Thermal`, `Modern Cafe`, `Compact Fast`, `VAT Formal`)
-- แสดงโลโก้ด้านบนใบเสร็จจาก `receiptLogoUrl` (ตั้งค่าที่หน้า `manage`)
-
-รองรับ placeholders:
-- `{{businessName}}`
-- `{{branchName}}`
-- `{{orderNumber}}`
-- `{{date}}`
-- `{{subtotal}}`
-- `{{discount}}`
-- `{{tax}}`
-- `{{total}}`
-
-## 7) การพิมพ์ใบเสร็จ
-1. Receipt Modal:
-- หลังชำระเงิน POS จะเปิด `Receipt Modal` ในหน้าเดิม และดาวน์โหลดใบเสร็จ PDF ได้ทันที
-- หน้า `receipts` ใช้ดูใบเสร็จย้อนหลังและเปิดพิมพ์ผ่าน modal แบบเดียวกัน
-- ใน modal มีรายการเครื่องปริ้นให้เลือกก่อนกดส่งคิวพิมพ์ (ทั้งใบเสร็จและบิลครัว)
-  - รายการเครื่องปริ้นดึงจากระบบปฏิบัติการของเครื่องนั้นโดยตรง (Linux/macOS ผ่าน `lpstat`, Windows ผ่าน `Get-Printer`)
-
-2. Receipt PDF:
-- ใช้ endpoint: `/api/receipts/:id/pdf`
-- ระบบสร้างไฟล์ด้วย `pdfmake` และฟอนต์ `Sarabun` ใน `assets/fonts`
-- รองรับข้อความภาษาไทยในใบเสร็จ
-
-3. ESC/POS text (direct download):
-- ใช้ endpoint: `/api/print/receipt/:id`
-- endpoint จะคืน text command สำหรับเครื่องพิมพ์ที่รองรับ ESC/POS
-- สามารถนำไปส่งผ่าน local print bridge (USB/LAN) ได้
-
-4. Print Queue:
-- ปุ่มคิวพิมพ์ที่หน้าใบเสร็จส่งงานได้ 2 แบบ:
-  - `CASHIER_RECEIPT` (ใบเสร็จ)
-  - `KITCHEN_TICKET` (บิลครัว)
-- เมื่อสร้างออเดอร์จาก POS ระบบจะ enqueue `KITCHEN_TICKET` ให้อัตโนมัติ
-- หน้า `manage/print-jobs` ใช้ติดตามและอัปเดตสถานะคิว
-- ถ้ามี printer agent ให้ส่ง header `x-printer-token: <PRINTER_AGENT_TOKEN>` เพื่อดึง/อัปเดตคิวพิมพ์ผ่าน API
-
-5. Printer Agent (ตัวอย่างในโปรเจกต์):
-```bash
-POS_APP_URL=http://localhost:3000 \
-PRINTER_AGENT_TOKEN=optional-printer-token \
-PRINTER_CHANNEL=CASHIER_RECEIPT \
-PRINTER_TARGET=cashier \
-PRINTER_AGENT_ID=cashier-machine-1 \
-PRINTER_HEARTBEAT_MS=30000 \
-PRINTER_RETRY_ATTEMPTS=3 \
-PRINTER_RETRY_DELAY_MS=800 \
-PRINT_COMMAND='lpr -P YourPrinterName' \
-npm run print:agent
-```
-- ถ้าไม่กำหนด `PRINT_COMMAND` agent จะพิมพ์ payload ออก console (เหมาะสำหรับ debug)
-- ตัว agent จะ poll งานสถานะ `PENDING` ตาม `PRINTER_CHANNEL`/`PRINTER_TARGET` และอัปเดตเป็น `PRINTED` หรือ `FAILED`
-- ตัว agent จะส่ง heartbeat รายชื่อเครื่องปริ้นที่เชื่อมต่อจริงไปที่ `/api/printers/heartbeat` เพื่อให้หน้าเว็บ (รวมถึงบน Vercel) แสดงเครื่องปริ้นล่าสุดได้
-- ถ้าพิมพ์ล้มเหลว agent จะ retry ตาม `PRINTER_RETRY_ATTEMPTS`
-- ใน Receipt Modal จะเห็นสถานะ job แบบ realtime หลังส่งคิว (`รอพิมพ์`, `พิมพ์เสร็จแล้ว`, `พิมพ์ไม่สำเร็จ`)
-
-ตัวอย่างรัน 2 agent แยกเครื่อง:
-```bash
-# เครื่องแคชเชียร์
-PRINTER_CHANNEL=CASHIER_RECEIPT PRINTER_TARGET=cashier npm run print:agent
-
-# เครื่องครัว
-PRINTER_CHANNEL=KITCHEN_TICKET PRINTER_TARGET=kitchen npm run print:agent
-```
-
-## 8) API หลัก
-- Auth
-  - `POST /api/auth/login`
-  - `POST /api/auth/logout`
-  - `GET /api/auth/me`
-- Users
-  - `GET /api/users`
-  - `POST /api/users` (admin)
-  - `PATCH /api/users/:id` (admin)
-- Inventory
-  - `GET /api/inventory-logs`
-  - `GET /api/inventory-logs/export`
-- Receipts
-  - `GET /api/receipts`
-  - `GET /api/receipts/:id`
-  - `GET /api/receipts/:id/pdf`
-- Audit
-  - `GET /api/audit-logs`
-  - `GET /api/audit-logs/export`
-- `POST /api/orders` สร้างบิล
-- `GET /api/orders` ดูบิลวันนี้
-- `GET/PATCH /api/kitchen` ดูคิว/อัปเดตสถานะครัว
-- `GET /api/summary?from=YYYY-MM-DD&to=YYYY-MM-DD`
-- `GET/PUT /api/receipt-template`
-- `GET/POST /api/products`
-- `PATCH /api/products/:id/stock`
-- `GET/POST /api/expenses`
-- `GET/PUT /api/store-settings`
-- `GET /api/brand-theme` (public brand style config for navbar/theme runtime)
-- `GET /api/print/receipt/:id`
-- `GET/POST /api/print/jobs`
-  - `channel` และ `printerTarget` ใช้แยกคิวพิมพ์หลายเครื่อง
-- `PATCH /api/print/jobs/:id`
-- `GET /api/printers` ดึงรายการเครื่องปริ้นสำหรับ dropdown
-- `POST /api/printers/heartbeat` endpoint สำหรับ printer agent รายงานรายชื่อเครื่องที่เชื่อมต่อ
-
-## หมายเหตุ
-ถ้าต้องการต่อเครื่องปริ้นแบบอัตโนมัติ (กดแล้วพิมพ์ทันทีไม่ผ่าน dialog browser) ควรเพิ่ม service กลางในเครื่องร้าน เช่น:
-- Node print daemon
-- CUPS bridge
-- หรือ agent ที่รับ ESC/POS แล้วส่งไปเครื่องพิมพ์โดยตรง
+การพิมพ์ปัจจุบันใช้หน้าต่างพิมพ์ของ browser / บันทึก PDF; การพิมพ์อัตโนมัติกับเครื่องจริงยังต้องตั้งค่าตามอุปกรณ์
