@@ -66,3 +66,106 @@ main>header{height:76px;padding-inline:var(--space-page);background:var(--surfac
 .modal-backdrop{background:rgba(20,12,10,.52)}.navigation-backdrop{background:rgba(20,12,10,.4)}
 input:disabled,select:disabled{background:#f3f2f0;color:var(--muted)}textarea::placeholder{color:var(--muted)}
 .loading-lines span{background:#edeae6}.loading-lines span:nth-child(2){background:#f3f2f0}
+
+/* Compact working density for notebooks and iPad; keep touch targets usable. */
+@media(min-width:768px){
+ body{font-size:.9375rem;line-height:1.6}
+ h1,.page-heading h1{font-size:1.625rem;line-height:1.4}
+ h2,.section-head h2,.operations>h2{font-size:1.125rem}
+ h3{font-size:1rem}
+ .workspace-sidebar{width:216px;padding:24px 8px 16px}
+ main{margin-left:216px}
+ .brand,.workspace-sidebar .brand{font-size:1.375rem}
+ .brand small{font-size:.8125rem;margin-top:4px}
+ .shop{margin:12px 8px 4px;padding:12px 4px;font-size:.875rem}
+ .grouped-navigation{gap:8px}
+ .nav-group>summary{min-height:44px;padding:8px 10px;font-size:.8125rem}
+ .nav-group button{min-height:44px;padding:8px 10px;gap:10px;font-size:.875rem}
+ main>header{height:64px;padding-inline:24px;gap:12px}
+ .shop-switcher select{font-size:.9375rem;min-height:44px}
+ .content{padding:20px 24px 40px;max-width:1520px}
+ .page-heading{margin-bottom:20px;gap:12px}
+ .page-heading p{font-size:.875rem;margin-top:4px}
+ .primary,.secondary,.subtle,.text-button{font-size:.875rem;min-height:44px;padding:8px 14px}
+ .page-heading>.primary,.page-heading>.secondary{font-size:.875rem;min-height:44px}
+ label{font-size:.875rem;margin:12px 0;gap:6px}
+ input,select,textarea{font-size:1rem;min-height:44px;padding:8px 12px}
+ .search{min-height:44px}.search input{min-height:42px;font-size:1rem}
+ .report-scope{padding-bottom:12px}
+ .period>button{padding:8px 12px;min-height:44px}
+ .stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+ .stats article,.stats .highlight{padding:16px 16px 16px 0;border-bottom:0}
+ .stats article:nth-child(-n+2){border-bottom:0}
+ .stats article+article,.stats article:nth-child(3){padding-left:16px;border-left:1px solid var(--line)}
+ .stats strong{font-size:1.5rem;margin:6px 0;line-height:1.4}
+ .stats article>span,.stats small,.stats .highlight small{font-size:.875rem;line-height:1.5}
+ .daily-actions{margin-bottom:24px}.daily-actions>h2{font-size:1.125rem;margin-bottom:12px}
+ .daily-actions>div{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+ .daily-actions .secondary{min-height:48px;padding:10px 12px;font-size:.875rem;gap:8px}
+ .daily-actions button svg{width:18px;height:18px}
+ .card{padding-top:16px;margin-bottom:24px}
+ .section-head{margin-bottom:12px;gap:12px}
+ .section-head p{font-size:.875rem;margin-top:4px}
+ .overview-grid{grid-template-columns:minmax(0,1.4fr) minmax(260px,1fr);gap:24px}
+ .finance-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+ .overview-grid .low{padding:20px;margin-bottom:24px}
+ .production-row,.low-row{padding:12px 0}
+ .production-row small,.low-row small{font-size:.875rem;margin-top:4px}
+ th{font-size:.8125rem;padding:10px 12px}
+ td{font-size:.875rem;padding:12px;line-height:1.5}
+ td small,.date{font-size:.8125rem}
+ .toolbar{margin-bottom:16px;gap:12px}
+ .sales-layout{grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+ .menu-grid{gap:10px}.menu-card{min-height:160px;padding:14px}
+ .menu-card .menu-kind{margin-bottom:4px}.menu-card p{margin:4px 0}
+ .menu-card h3{font-size:1rem;margin-bottom:6px}
+ .menu-card p,.menu-card .stock-ready,.menu-card .stock-empty{font-size:.875rem}
+ .menu-card>div{padding-top:8px}.menu-card strong{font-size:1.25rem}
+ .cart.card{padding:20px;top:80px;max-height:calc(100dvh - 104px)}
+ .cart>.section-head{padding-bottom:12px}.cart-line{padding:10px 0;font-size:.875rem}
+ .cart label{font-size:.875rem;margin:12px 0}
+ .cart .inline-empty{min-height:104px;padding:24px 0}
+ .cart .check-label,.cart>small{font-size:.875rem}
+ .bill-total{padding:16px 0;margin-top:16px}.bill-total strong{font-size:1.5rem}
+ .modal{padding:20px;max-width:600px}
+ .inline-transaction>.modal{padding:20px}
+ .modal .section-head h2{font-size:1.25rem}
+ .inline-transaction .section-head{margin-bottom:16px}
+ .modal-actions,.inline-transaction .modal-actions{gap:10px;padding-top:12px;margin-top:20px}
+ .modal-actions>.primary,.modal-actions>.secondary{min-height:44px}
+ .transaction-summary,.close-projection,.close-complete{padding:16px}
+ .transaction-summary>strong,.close-projection strong{font-size:1.5rem}
+ .production-entry .production-step{padding:16px 0}
+ .production-entry .production-step h3{font-size:1rem}
+ .production-entry .production-recipe-hint{margin-bottom:16px}
+ .production-entry .production-quantity input{min-height:52px;font-size:1.5rem}
+ .production-entry .production-presets>button{min-height:56px;padding:8px 10px;font-size:.875rem}
+ .production-entry .production-presets>button[aria-pressed=true]{padding:7px 9px}
+ .production-entry .production-material{padding:12px 0;font-size:.9375rem}
+ .production-entry .production-confirm{padding:16px 20px;gap:12px 20px}
+ .production-entry .production-confirm strong{font-size:1.5rem}
+ .production-entry .production-step .check-label{font-size:.9375rem}
+ .production-home .production-intro{margin-bottom:16px;font-size:.9375rem}
+ .production-home .production-choice{padding:18px 0;gap:20px}
+ .production-home .production-choice-main h2{font-size:1.125rem}
+ .production-home .production-choice-main .production-stock{font-size:.9375rem;margin:8px 0}
+ .production-home .production-choice-action>.primary{min-height:44px;margin-top:8px;min-width:164px}
+ .production-home .production-buy{padding:18px 0;margin-top:8px}
+ .production-recent{margin-top:16px}
+ footer{margin-top:24px;padding-top:12px}
+}
+@media(min-width:768px) and (max-width:1023px){
+ .workspace-sidebar{width:300px;padding:20px 8px}main{margin-left:0}
+ main>header{height:60px;padding-inline:20px}
+ .content{padding:20px 20px calc(88px + env(safe-area-inset-bottom))}
+ .daily-navigation{height:calc(64px + env(safe-area-inset-bottom));min-height:64px}
+ .daily-navigation button{min-height:52px}
+ .cart.card{top:76px;max-height:calc(100dvh - 156px)}
+ .overview-grid,.finance-grid{grid-template-columns:1fr;gap:0}
+}
+@media(min-width:1280px){.sales-layout .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:768px) and (pointer:coarse){
+ .primary,.secondary,.modal-actions>.primary,.modal-actions>.secondary,.production-home .production-choice-action>.primary{min-height:48px}
+ .nav-group button{min-height:48px}
+ input,select,textarea{min-height:48px}
+}

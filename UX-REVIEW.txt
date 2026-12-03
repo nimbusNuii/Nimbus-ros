@@ -69,3 +69,11 @@ Nimbus-ros color alignment — December 3, 2026
 - Brand selection and primary buttons use red; success/profit remain green, shortages/negative amounts dark red with explicit labels, attention amber, disabled actions warm gray. Warmed overlays, selection and scrollbars.
 - No JS/TS behavior, data, accounting or permission changes. Mobile production form still has full-width 52 px save action above 48 px back action; 390 px layout verified without horizontal overflow.
 - Desktop dashboard and mobile production form inspected using local test data. No entries saved. Build verified before publication.
+
+Notebook/iPad compact density — December 3, 2026
+- Owner requested smaller boxes and fonts for notebook/iPad. Scoped density changes to >=768 px; phone styles remain.
+- Headings 26 px, key figures 24 px, ordinary body 15 px, data tables 14 px. Standard form inputs stay 16 px; production quantity remains a deliberately larger 24 px input.
+- Sidebar 216 px, desktop header 64 px, iPad portrait header 60 px; reduced section/row/form padding. Four KPI columns from 768 px, three product columns from 1280 px.
+- Notebook fine-pointer actions >=44 px, coarse-pointer primary/secondary actions >=48 px. Phone full-width 52 px save action preserved. iPad bottom navigation accounts for safe-area inset.
+- Inspected 1366x768 notebook, 820x1180 portrait tablet and 1024x768 landscape tablet. No horizontal overflow; quantity entry and footer controls remain visible and reachable. No transaction saved.
+- CSS-only source change; no calculations, database, permissions or dependencies changed. Physical iPad/Safari validation unavailable.
