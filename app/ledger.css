@@ -170,16 +170,26 @@ input:disabled,select:disabled{background:#f3f2f0;color:var(--muted)}textarea::p
  input,select,textarea{min-height:48px}
 }
 
-/* Dense sale catalogue: prioritize names and prices without truncating set contents. */
-.sales-layout .menu-grid{gap:8px;align-items:stretch}
-.sales-layout .menu-card{display:flex;flex-direction:column;min-height:132px;padding:12px;line-height:1.4}
-.sales-layout .menu-card .menu-kind{font-size:.8125rem;line-height:1.4;margin:0 0 4px}
-.sales-layout .menu-card h3{font-size:.9375rem;line-height:1.45;margin:0 0 4px;overflow-wrap:anywhere}
-.sales-layout .menu-card .stock-ready,.sales-layout .menu-card .stock-empty{font-size:.875rem;line-height:1.4}
-.sales-layout .menu-card p{font-size:.8125rem;line-height:1.4;margin:4px 0 8px;overflow-wrap:anywhere}
-.sales-layout .menu-card>div{margin-top:auto;padding-top:4px;gap:8px}
-.sales-layout .menu-card strong{font-size:1.125rem;line-height:1.4}
+/* Nimbus-ros order browser: compact catalogue, stable cart, visible draft quantities. */
+.sales-layout .menu-grid{gap:8px;align-items:stretch;align-content:start}
+.sales-layout .menu-card{display:flex;flex-direction:column;min-height:128px;padding:10px;line-height:1.4}
+.sales-layout .menu-card h3{order:1;font-size:.875rem;line-height:1.5;margin:0 0 8px;overflow-wrap:anywhere}
+.sales-layout .menu-card .stock-ready,.sales-layout .menu-card .stock-empty{order:3;font-size:.8125rem;line-height:1.5;margin-top:4px}
+.sales-layout .menu-card p{order:4;font-size:.8125rem;line-height:1.5;margin:4px 0 0;overflow-wrap:anywhere;color:var(--secondary)}
+.sales-layout .menu-card>div{order:2;margin-top:auto;padding:0;gap:4px}
+.sales-layout .menu-card strong{font-size:1.125rem;line-height:1.4;color:var(--accent);font-variant-numeric:tabular-nums}
 .sales-layout .menu-card .add-round{width:24px;height:24px;min-width:24px}
-@media(min-width:768px){.sales-layout .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1280px){.sales-layout .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1600px){.sales-layout .menu-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.sales-layout .menu-card-in-cart{border-color:var(--accent);background:var(--raised)}
+.sales-layout .menu-card-in-cart h3{padding-right:24px}
+.sales-layout .menu-quantity{position:absolute;right:8px;top:8px;display:grid;place-items:center;min-width:24px;min-height:24px;padding:2px 5px;border-radius:6px;background:var(--accent);color:var(--surface);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}
+@media(min-width:768px){
+ .sales-layout .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .sales-layout>div:first-child{min-width:0}
+}
+@media(min-width:1024px) and (max-width:1279px){.sales-layout{grid-template-columns:minmax(0,1fr) 280px;gap:16px}}
+@media(min-width:1300px){.sales-layout .menu-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(min-width:1500px){.sales-layout .menu-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:768px) and (min-height:600px){
+ .sales-layout .menu-grid{max-height:calc(100dvh - 244px);overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable;padding:4px;margin:-4px}
+ .sales-layout .cart{overscroll-behavior-y:contain}
+}

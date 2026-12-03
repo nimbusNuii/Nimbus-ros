@@ -82,3 +82,10 @@ Dense sale catalogue — December 3, 2026
 - Reduced product tile padding, vertical gaps and price size; flexible 132 px minimum rather than oversized tiles. Long names and set contents wrap in full.
 - Three product columns from 768 px, four from 1280 px, five from 1600 px; existing narrow-phone single-column fallback retained.
 - Entire tile remains the add-to-cart target. Availability, permission checks, cart logic and financial calculations unchanged.
+
+Nimbus-ros catalogue layout — December 3, 2026
+- Compared origin/main d509d3b3 create-order-client.tsx: original 1366 px uses five columns, 820 px uses four, with a right-hand cart and independently scrolling catalogue. Original pos-client also uses auto-fill 128 px minimum tiles.
+- Adopted five columns >=1300 px, six >=1500 px, four on notebook/tablet >=768 px. Kept legible two-column phone layout instead of copying tiny four/five-column phone tiles.
+- Title, red price, available quantity and full component list now form the tile hierarchy; sale/set type stays available to screen readers. Selected tiles show the draft quantity and a brand tint, using existing cart state.
+- Catalogue scrolling is bounded only on tablet/desktop with >=600 px screen height; cart remains beside it. No images/placeholders or category database were added.
+- Local browser QA: 1366x768, 820x1180, 1024x768 and 390x844 had no horizontal overflow. Added then removed one water item in a local draft; badge and total agreed; no sale submitted. Existing sample has four menus; high-volume catalogue and physical Safari hardware remain untested.
