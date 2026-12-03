@@ -104,3 +104,10 @@ Product images and smaller quantity controls — December 3, 2026
 - Browser QA: uploaded a supplied PNG to a local sample menu, saw both image locations, reloaded and verified persistence, cleared draft; no sale saved. Tested widths 1366, 820 and 390 without horizontal overflow.
 - API QA: unknown shop 404; forged SVG claiming PNG rejected with 400 using browser-compatible FormData. PowerShell multipart without quoted part names was rejected by the framework parser; this is not the browser upload path.
 - 30 domain/commerce/operations/image validation tests passed; layout detector clean. Physical iPad/Safari unavailable.
+
+Photo selection during catalogue creation — December 3, 2026
+- Added optional photo picker with preview/removal to both inventory item and sale-menu creation forms. Names, amounts and components precede the photo field. One submit sends data and photo together.
+- Extended existing store POST to accept multipart only for item/menu commands. Original apply/permissions/revision/idempotency path remains; invalid images are rejected before committing inventory. Upload failure keeps the form open. JSON operations unchanged.
+- Inventory photos use shop-scoped item-prefixed image keys; single-component sale menus inherit the inventory photo unless they have their own menu photo. Inventory thumbnails and complete backups include inventory photos. No schema/dependency changes.
+- Local API tests: created item+photo and menu+photo; duplicate request kept one item; forged image returned 400 without creating inventory; complete backup contained both images.
+- Browser QA: created TEST-UI-create-photo with preview in the inventory form, confirmed thumbnail, then created TEST-inherit-product-photo without reupload and verified the source inventory image rendered. Local test shop only, no sale or real account data changed.
