@@ -89,3 +89,9 @@ Nimbus-ros catalogue layout — December 3, 2026
 - Title, red price, available quantity and full component list now form the tile hierarchy; sale/set type stays available to screen readers. Selected tiles show the draft quantity and a brand tint, using existing cart state.
 - Catalogue scrolling is bounded only on tablet/desktop with >=600 px screen height; cart remains beside it. No images/placeholders or category database were added.
 - Local browser QA: 1366x768, 820x1180, 1024x768 and 390x844 had no horizontal overflow. Added then removed one water item in a local draft; badge and total agreed; no sale submitted. Existing sample has four menus; high-volume catalogue and physical Safari hardware remain untested.
+
+Pinned Nimbus-style sale cart — December 3, 2026
+- Used owner's attached cart reference: fixed heading/clear action, compact quantity controls and per-line totals, scrolling item list, visible customer/discount/payment controls, pinned net total and save action.
+- On >=768 px and >=600 px viewport, reserved cart space matches a fixed right panel; height explicitly follows viewport. iPad portrait bottom inset clears daily navigation. On phones and short screens the cart remains in page flow.
+- Existing cash/transfer/delivery values retained; no fictitious bank, card-processing or QR capability added. Existing sale payload, permission gate, stock availability and discount validation preserved. Added draft-only clear action and functional quantity updates.
+- Local browser QA at 1366x768, 1024x768, 820x1180 and 390x844: no horizontal overflow. Added four sample menus to draft, selected transfer, discount 5 gave net 55; expanded notes made list scroll while checkout stayed visible. Discount 999 showed original error and disabled submit. Clear returned draft and discount to zero. No sale saved; physical iPad/Safari unavailable.
