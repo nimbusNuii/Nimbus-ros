@@ -95,3 +95,12 @@ Pinned Nimbus-style sale cart — December 3, 2026
 - On >=768 px and >=600 px viewport, reserved cart space matches a fixed right panel; height explicitly follows viewport. iPad portrait bottom inset clears daily navigation. On phones and short screens the cart remains in page flow.
 - Existing cash/transfer/delivery values retained; no fictitious bank, card-processing or QR capability added. Existing sale payload, permission gate, stock availability and discount validation preserved. Added draft-only clear action and functional quantity updates.
 - Local browser QA at 1366x768, 1024x768, 820x1180 and 390x844: no horizontal overflow. Added four sample menus to draft, selected transfer, discount 5 gave net 55; expanded notes made list scroll while checkout stayed visible. Discount 999 showed original error and disabled submit. Clear returned draft and discount to zero. No sale saved; physical iPad/Safari unavailable.
+
+Product images and smaller quantity controls — December 3, 2026
+- Added JPG/PNG/WebP upload (5 MB limit) from the sales page's 'จัดการรูปสินค้า' panel for owners/managers. Existing menus can receive or replace photos without recreating the menu or changing accounting rows.
+- Images live in shop/owner-scoped R2 keys, with authorized read/list/write endpoints and raster signature checks. No database schema or dependency added. Shared thumbnails render in catalogue and draft bill; missing/failed images have a quiet fallback.
+- Optional menuImages added to complete v3 backups, retaining older v3 compatibility. Local export/restore into a separate test shop preserved the uploaded image (HTTP 200).
+- Quantity controls: 30 px on notebook, 36 px visual boxes on coarse pointers with 44 px effective target area and 8 px spacing.
+- Browser QA: uploaded a supplied PNG to a local sample menu, saw both image locations, reloaded and verified persistence, cleared draft; no sale saved. Tested widths 1366, 820 and 390 without horizontal overflow.
+- API QA: unknown shop 404; forged SVG claiming PNG rejected with 400 using browser-compatible FormData. PowerShell multipart without quoted part names was rejected by the framework parser; this is not the browser upload path.
+- 30 domain/commerce/operations/image validation tests passed; layout detector clean. Physical iPad/Safari unavailable.
