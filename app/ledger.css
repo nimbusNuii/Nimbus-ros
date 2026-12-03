@@ -169,3 +169,17 @@ input:disabled,select:disabled{background:#f3f2f0;color:var(--muted)}textarea::p
  .nav-group button{min-height:48px}
  input,select,textarea{min-height:48px}
 }
+
+/* Dense sale catalogue: prioritize names and prices without truncating set contents. */
+.sales-layout .menu-grid{gap:8px;align-items:stretch}
+.sales-layout .menu-card{display:flex;flex-direction:column;min-height:132px;padding:12px;line-height:1.4}
+.sales-layout .menu-card .menu-kind{font-size:.8125rem;line-height:1.4;margin:0 0 4px}
+.sales-layout .menu-card h3{font-size:.9375rem;line-height:1.45;margin:0 0 4px;overflow-wrap:anywhere}
+.sales-layout .menu-card .stock-ready,.sales-layout .menu-card .stock-empty{font-size:.875rem;line-height:1.4}
+.sales-layout .menu-card p{font-size:.8125rem;line-height:1.4;margin:4px 0 8px;overflow-wrap:anywhere}
+.sales-layout .menu-card>div{margin-top:auto;padding-top:4px;gap:8px}
+.sales-layout .menu-card strong{font-size:1.125rem;line-height:1.4}
+.sales-layout .menu-card .add-round{width:24px;height:24px;min-width:24px}
+@media(min-width:768px){.sales-layout .menu-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){.sales-layout .menu-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1600px){.sales-layout .menu-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}

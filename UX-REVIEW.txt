@@ -77,3 +77,8 @@ Notebook/iPad compact density — December 3, 2026
 - Notebook fine-pointer actions >=44 px, coarse-pointer primary/secondary actions >=48 px. Phone full-width 52 px save action preserved. iPad bottom navigation accounts for safe-area inset.
 - Inspected 1366x768 notebook, 820x1180 portrait tablet and 1024x768 landscape tablet. No horizontal overflow; quantity entry and footer controls remain visible and reachable. No transaction saved.
 - CSS-only source change; no calculations, database, permissions or dependencies changed. Physical iPad/Safari validation unavailable.
+
+Dense sale catalogue — December 3, 2026
+- Reduced product tile padding, vertical gaps and price size; flexible 132 px minimum rather than oversized tiles. Long names and set contents wrap in full.
+- Three product columns from 768 px, four from 1280 px, five from 1600 px; existing narrow-phone single-column fallback retained.
+- Entire tile remains the add-to-cart target. Availability, permission checks, cart logic and financial calculations unchanged.
