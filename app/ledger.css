@@ -285,3 +285,7 @@ input:disabled,select:disabled{background:#f3f2f0;color:var(--muted)}textarea::p
 .catalog-row .menu-photo-small{width:48px;height:48px}.catalog-row-info{flex:1;min-width:0}.catalog-row h2{font-size:1rem;overflow-wrap:anywhere}.catalog-row p,.catalog-row small{font-size:.875rem;margin-top:4px;line-height:1.5}.catalog-row>strong{font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
 @media(min-width:768px) and (min-height:600px){.sales-layout .menu-grid{max-height:calc(100dvh - 300px)}}
 @media(max-width:767px){.catalog-toolbar{flex-wrap:wrap;gap:12px}.catalog-toolbar label:first-child{flex-basis:100%}.catalog-toolbar>span{margin-left:auto}.catalog-row{flex-wrap:wrap;gap:8px}.catalog-row-info{flex-basis:calc(100% - 64px)}.catalog-row>strong{margin-left:56px}.catalog-row>.secondary{margin-left:auto}}
+/* Category scrollers must not contribute an intrinsic minimum width to the sales grid. */
+.sales-layout>div:first-child,.sales-layout>.cart{min-width:0}
+.sale-category-tabs{max-width:100%}
+.draft-warning{flex-shrink:0;padding:8px 12px;background:var(--raised);color:var(--warning);font-size:.875rem;line-height:1.5}

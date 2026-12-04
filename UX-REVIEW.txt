@@ -119,3 +119,8 @@ Catalogue editing and sales categories — December 4, 2026
 - Optional category/status fields persist in shop metadata via the relational codec, preserving existing SQL tables and legacy data. Complete backups validate these fields. Existing receipt line snapshots and original stock moves survive edits and reversals.
 - Local browser QA: changed menu name, price to 12, category and paused/resumed; paused item disappeared from sales; categorized inventory and saw inheritance/filter counts. Tested iPad width 820 and phone width 390 without horizontal overflow. No production transactions changed.
 - API QA: multipart photo edit updated the existing menu image key, not the edit-command id; category/status survived fresh GET. 34 domain/commerce/operations/catalogue/image tests passed, including original-sale reversal after changing menu components and legacy relational round-trip. Layout scan clean. Physical iPad/Safari unavailable.
+
+Readiness follow-up — December 4, 2026
+- See READINESS-REVIEW.txt for high-volume, long-bill, connection-recovery and complete-backup evidence and limits.
+- Fixed phone catalogue overflow caused by multi-category flex scroller min-content width.
+- Added same-tab sale draft recovery scoped by a server-derived account/shop hash. Persists draft choices and pending sale id; restores only validated catalogue IDs/quantities and skips a draft already committed on the server. No database schema/accounting formula change.

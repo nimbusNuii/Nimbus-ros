@@ -1,0 +1,19 @@
+Readiness verification — December 4, 2026
+
+Scope: local mock authentication and isolated local test shops only. No production sale, expense, inventory or customer records were created or edited.
+
+Verified:
+- 120 inventory items and 240 sale menus across six categories.
+- 50-line sale saved; exact request replay after discarding first response created one order/event and deducted stock once. An unrelated stale revision returned 409.
+- Complete backup restored to another shop: inventory, menus/categories, customer, order and print jobs matched; product photo and attached bill bytes matched, bill identifier remapped. Editing restored shop did not change source shop.
+- Notebook 1366x768, iPad-style 820x1180 and 1024x768: 50-line draft scrolls while checkout stays visible. Phone 390x844: corrected category-row intrinsic minimum width so catalogue and bill no longer overflow horizontally.
+- Stopped local server before save: clear connection-error message and draft retained. Initial version lost draft when dev server restarted/reloaded page; fixed with per-account/per-shop scoped sessionStorage in the same tab, including pending sale request id.
+- Reload with a one-line draft restored quantity and discount. After failed request and server restart, draft restored and save succeeded; fresh API read showed exactly one additional order and correct stock deduction. After successful save, reload did not restore the paid draft.
+- Recovery recognizes a server-committed pending id and clears that draft rather than selling it again. Synchronous pending-id persistence precedes sending a sale request; existing backend idempotency remains unchanged.
+- 37 domain/commerce/operations/catalogue/image/draft unit tests passed; layout detector clean.
+
+Limits:
+- Physical iPad, Safari keyboard/touch and real printer remain untested.
+- Draft recovery uses the same tab's session storage. It does not queue offline payments, synchronize drafts between devices, or guarantee recovery after closing a tab/browser. If storage is unavailable the UI shows a warning.
+- Saving sales still requires an available server/network. Tests cover unavailable server before commit and replay of an already committed request; they are not a full mobile carrier/Wi-Fi failure campaign.
+- Sample size is 240 sale menus and a 50-line bill, not a performance guarantee for arbitrary scale.
