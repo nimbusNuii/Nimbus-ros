@@ -276,3 +276,12 @@ input:disabled,select:disabled{background:#f3f2f0;color:var(--muted)}textarea::p
 .creation-photo-preview{display:block;width:96px;height:96px;object-fit:cover;border-radius:8px;margin:12px 0}
 .creation-photo .text-button{min-height:36px}.creation-photo input{padding:8px;min-height:44px}
 .stock-item-name{display:flex;align-items:center;gap:8px}.stock-item-name .menu-photo-small{width:36px;height:36px}
+.sale-category-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:-4px -4px 12px;scrollbar-width:thin;align-items:center}
+.sale-category-tabs button{display:flex;gap:8px;align-items:center;flex-shrink:0;min-height:44px;padding:8px 12px;border:1px solid var(--control-line);border-radius:8px;background:var(--surface);color:var(--secondary);font-size:.875rem}
+.sale-category-tabs button[aria-pressed=true]{background:var(--raised);border-color:var(--accent);color:var(--accent);font-weight:600}
+.sale-category-tabs span{font-size:.8125rem;font-variant-numeric:tabular-nums}
+.catalog-toolbar{display:flex;gap:16px;align-items:end}.catalog-toolbar label{margin:0;min-width:160px}.catalog-toolbar label:first-child{flex:1}.catalog-toolbar>span{padding-bottom:12px;font-size:.875rem;color:var(--muted);white-space:nowrap}
+.catalog-row{display:flex;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid var(--line)}
+.catalog-row .menu-photo-small{width:48px;height:48px}.catalog-row-info{flex:1;min-width:0}.catalog-row h2{font-size:1rem;overflow-wrap:anywhere}.catalog-row p,.catalog-row small{font-size:.875rem;margin-top:4px;line-height:1.5}.catalog-row>strong{font-size:1rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(min-width:768px) and (min-height:600px){.sales-layout .menu-grid{max-height:calc(100dvh - 300px)}}
+@media(max-width:767px){.catalog-toolbar{flex-wrap:wrap;gap:12px}.catalog-toolbar label:first-child{flex-basis:100%}.catalog-toolbar>span{margin-left:auto}.catalog-row{flex-wrap:wrap;gap:8px}.catalog-row-info{flex-basis:calc(100% - 64px)}.catalog-row>strong{margin-left:56px}.catalog-row>.secondary{margin-left:auto}}
